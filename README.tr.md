@@ -1,12 +1,12 @@
 # OwnTheDiff
 
-**Kodunu senin yerine yazmayan bir yapay zekâ ürün ekibi.**
+**Kodu yapay zekâ yazar. Diff'in sahibi sensin.**
 
 [English](README.md)
 
-Bir yazılım ekibinde ilk günün. Geliştirici sensin. Ürün tarafıyla neyi teslim edeceğini konuşuyor, teknik kararlarını savunuyor ve yaptığın değişikliği çalışan kodla gösteriyorsun. Kodlama asistanın, konuşmanın konusuna göre dört farklı ekip arkadaşını canlandırıyor.
+Bir yazılım ekibinde ilk günün. Geliştirici sensin. Kodlama asistanın istediğin kodu yazıyor ve konuşmanın konusuna göre dört farklı ekip arkadaşını canlandırıyor. Ürün tarafıyla neyi teslim edeceğini konuşuyor, kodun nasıl davranacağına sen karar veriyor ve öyle davrandığını gösteriyorsun.
 
-Yapay zekâ asistanları açıklayamadığın kodu teslim etmeyi kolaylaştırıyor. OwnTheDiff bunu tersine çeviriyor. Kodu sen yazarsın. Ekip, gerçek bir ekibin soracağı soruları sorar ve kanıt gerçek olmadan hiçbir iş kabul edilmez.
+Yapay zekâ, açıklayamadığın kodu teslim etmeyi kolaylaştırıyor. OwnTheDiff yapay zekâyı elinden almıyor, seni kodun sahibi yapıyor. Bir iş kabul edilmeden önce diff'i ekibe kendi cümlelerinle anlatıyor, zor girdide ne olacağını tahmin ediyor ve bunu gerçek bir test çalıştırmasıyla gösteriyorsun.
 
 ## Başla
 
@@ -31,7 +31,7 @@ Sonrasında normal konuş. Rol seçmene, kart numarası bilmeye veya her mesajda
 
 “Üniversitenin yemekhanesinde her gün yemek artıyor. Bununla ilgili bir proje yapmak istiyorum.”
 
-Product Manager ilk kullanıcıyı, çözmek istediğiniz sorunu ve başarının nasıl anlaşılacağını netleştirir. İlk sürüm için küçük bir plan çıkarırsınız. Ardından Product Owner sana ilk işi ve kabul örneklerini verir. Teknolojiyi ve uygulama yolunu sen seçersin.
+Product Manager ilk kullanıcıyı, çözmek istediğiniz sorunu ve başarının nasıl anlaşılacağını netleştirir. İlk sürüm için küçük bir plan çıkarırsınız. Ardından Product Owner sana ilk işi ve kabul örneklerini verir. Teknolojiyi ve uygulama yolunu sen seçersin, kodu asistanın yazar.
 
 Henüz fikrin yoksa “Backend öğreniyorum, bana iki proje öner” diyebilirsin. İlk iş için boş bir klasör yeterli.
 
@@ -55,15 +55,17 @@ Ajan erişebildiği kodu, testleri ve yerel değişiklikleri inceler. Mevcut dav
 >
 > **Product Owner** · **Reassign a cancelled ticket**. İki kişi beklerken bir iptalde yalnız ilk kişi bilet alsın. Kimse beklemiyorsa koltuk tekrar satışa açılsın. Bildirim kapsam dışında.
 >
-> **Sen** · İlk kişiyi listeden silip bileti ona yazacağım.
+> **Sen** · İlk kişiyi listeden çıkar, sonra bileti ona ver. Yazabilirsin.
 >
-> **Senior Developer** · Listeden sildikten sonra bilet kaydı başarısız olursa o kişi hem biletini hem sırasını kaybeder. Bunu kendi kodunda nasıl gösterirsin?
+> **Coding assistant** · Tamam: `waitlist.py` içinde `reassign()`, iki kabul örneği için de test var. Henüz hiçbir şey çalışmadı. Her testin ne göstermesini bekliyorsun?
+>
+> **Senior Developer** · Çalıştırmadan önce: kişi listeden çıktıktan hemen sonra bilet kaydı başarısız olursa, o kişinin elinde ne kalır? Satırı göster.
 
-“İpucu ver”, “Birlikte yazalım”, “Günlük toplantı provası yapalım”, “Diff'imi incele” veya “Demo yapalım” diyebilirsin. Bir inceleme bulgusuna testle itiraz edebilirsin. Tam çözüm istemek teslimi engellemez. Aynı beceriyi bağımsız uygulayıp uygulayamadığını başka bir örnekte denersin.
+“Yaz”, “Bu satır ne yapıyor?”, “İpucu ver”, “Günlük toplantı provası yapalım”, “Diff'imi incele” veya “Demo yapalım” diyebilirsin. Bir inceleme bulgusuna testle itiraz edebilirsin. Açıklama istemek teslimi engellemez. Açıklamayı kendi cümlelerinle anlatırsın, sonra aynı beceriyi bağımsız uygulayıp uygulayamadığını başka bir örnekte denersin.
 
 ## Oturum değiştirince
 
-Her proje klasörünün OwnTheDiff içinde ayrı bir `.otd/<kimlik>/` dizini var. `project.md` hedefi, iş sırasını ve ekip kararlarını tutar. `001.md` gibi numaralı kartlar gerekçeyi, testleri, alınan yardımı ve sıradaki adımı saklar. Birden çok proje için farklı klasör yolları kullan. Önceki projeye dönmek için aynı yolu söyle.
+Her proje klasörünün OwnTheDiff içinde ayrı bir `.otd/<kimlik>/` dizini var. `project.md` hedefi, iş sırasını ve ekip kararlarını tutar. `001.md` gibi numaralı kartlar kararlarını, diff'i ve senin anlatımını, testleri, alınan yardımı ve sıradaki adımı saklar. Birden çok proje için farklı klasör yolları kullan. Önceki projeye dönmek için aynı yolu söyle.
 
 Notlar yereldir ve Git tarafından yok sayılır. Aynı OwnTheDiff klasöründe başka bir araçla devam edebilirsin. Notlara sır veya kişisel veri yazma. Asistanın okuduğu içerik kendi sağlayıcısına gidebilir.
 

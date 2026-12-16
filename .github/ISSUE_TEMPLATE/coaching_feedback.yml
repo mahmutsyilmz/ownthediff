@@ -1,5 +1,5 @@
 name: Coaching feedback
-description: A role gave away the answer, made something up, forgot a decision or was unhelpful.
+description: A role made my decision for me, made something up, forgot a decision, accepted code I couldn't explain or was unhelpful.
 labels: ["coaching"]
 body:
   - type: markdown
@@ -16,6 +16,7 @@ body:
         - Business Analyst
         - Product Owner
         - Senior Developer
+        - Coding assistant
         - Review and demo
         - Role routing (the wrong role answered)
         - Notes and memory
@@ -28,7 +29,10 @@ body:
       label: What went wrong?
       multiple: true
       options:
-        - Wrote my code or gave away the answer when I didn't ask
+        - Made a decision that should have been mine
+        - Wrote code I didn't ask for, or outside the ticket
+        - Explained the code before I had a chance to read it
+        - Accepted work I couldn't explain
         - Refused to help when I asked for help
         - Invented a file, test result or customer fact
         - Accepted work without real evidence

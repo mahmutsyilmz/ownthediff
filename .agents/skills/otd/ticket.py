@@ -45,9 +45,14 @@ Learning goal:
 Junior's choice and reason:
 Alternative and trade-off:
 
+## Diff
+Files the Coding assistant changed:
+Choices it made on its own:
+Junior's walk-through (own words):
+
 ## Evidence
 Code and criteria checked:
-| Case | Input | Prediction | Result | Source |
+| Case | Input | Junior's prediction | Result | Source |
 | --- | --- | --- | --- | --- |
 | Normal | | | Not run | |
 | Boundary | | | Not run | |
@@ -57,7 +62,7 @@ Senior Developer:
 Product Owner:
 
 ## Handoff
-AI help (explained, suggested or written by the team):
+Help understanding (explained or hinted by the team):
 Independent attempt (after delivery, new condition, no hints):
 Blocker:
 Next:

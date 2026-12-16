@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- **The assistant now writes the code, and the junior owns it.** The junior decides the rule, the approach and the cases; the assistant writes the code and tests as the **Coding assistant** and asks for predictions before running them. Nothing is accepted until the junior walks the team through the diff in their own words.
+- Tickets have a Diff section: files the assistant changed, choices it made on its own and the junior's walk-through. Help received is now recorded as help understanding.
+- The independent attempt asks the junior to specify a change for a new condition and review the result without hints. On request, the Senior Developer runs a review drill with one realistic defect.
+- The README, the Turkish README and the coaching feedback form describe the new model, and the demo GIF was re-recorded from a real Sonnet session that uses it.
+
 ### Fixed
 
 - Claude Code hooks no longer fail after the assistant changes directory into the learner's project. They now locate `hooks.py` through `$CLAUDE_PROJECT_DIR`.

@@ -82,6 +82,9 @@ class TicketTest(SandboxTest):
         self.assertEqual(lines[0], "# 001 ·")
         self.assertEqual(lines[1], "Status: Active")
         self.assertIn("Learning goal:", lines)
+        # The junior owns code the assistant wrote, so every ticket asks for their walk-through.
+        self.assertIn("## Diff", lines)
+        self.assertIn("Junior's walk-through (own words):", lines)
         self.assertIn("001.md", result.stdout)
 
     def test_title_is_one_plain_line(self):

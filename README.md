@@ -1,6 +1,6 @@
 # OwnTheDiff
 
-**An AI product team that won't write your code for you.**
+**Your AI writes the code. You own the diff.**
 
 [![CI](https://github.com/mahmutsyilmz/ownthediff/actions/workflows/ci.yml/badge.svg)](https://github.com/mahmutsyilmz/ownthediff/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -8,13 +8,13 @@
 ![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 [Türkçe](README.tr.md)
 
-It's your first day on a software team, and you're the developer. You agree with product on what to deliver, defend your technical decisions and prove your change with working code. Your coding assistant plays four teammates, switching roles as the conversation moves.
+It's your first day on a software team, and you're the developer. Your coding assistant writes the code you ask for and also plays four teammates, switching roles as the conversation moves. You agree with product on what to deliver, decide how the code should behave and prove that it does.
 
-AI assistants make it easy to ship code you can't explain. OwnTheDiff turns that around. You write the code. The team asks the questions a real team would ask, and nothing gets accepted until the evidence is real.
+AI makes it easy to ship code you can't explain. OwnTheDiff doesn't take the AI away; it makes you the owner. Before anything is accepted, you walk the team through the diff in your own words, predict what it does on the tricky input and back it with a real test run.
 
-![A learner starts a cafeteria project, gets a ticket, claims it's done, and the Senior Developer asks for the one input that exposes the bug](docs/demo.gif)
+![A learner starts a cafeteria project. The Coding assistant stops on a rule that conflicts with the ticket, writes the code and asks for predictions. The learner then finds a date bug in that code that the Senior Developer had missed.](docs/demo.gif)
 
-<sub>A real Claude Code session with Sonnet 5.5, replayed from its log. The learner's code had a deliberate `>=` bug.</sub>
+<sub>Excerpts from a real Claude Code session with Sonnet 5.5, replayed from its log; two turns are summarized in one line each. The date bug was real: the AI wrote it, and the learner caught it.</sub>
 
 ## Quick start
 
@@ -42,7 +42,9 @@ From then on, just talk. You don't need to pick a role, remember ticket numbers 
 | **Product Manager** | Why this matters, what to build first, deadlines, stand-ups |
 | **Business Analyst** | What a rule really means, edge cases, conflicting requirements |
 | **Product Owner** | Today's ticket, scope, acceptance examples, parking work |
-| **Senior Developer** | Design trade-offs, debugging, hints, test design, pairing, code review |
+| **Senior Developer** | Design trade-offs, debugging, explaining code, test design, code review |
+
+When you say "write it", your assistant answers as the **Coding assistant**: it makes the change you decided on, tells you which files it touched and what it chose on its own, and asks what you expect before running the tests.
 
 ## What a session looks like
 
@@ -58,15 +60,17 @@ From then on, just talk. You don't need to pick a role, remember ticket numbers 
 >
 > **Product Owner** · **Reassign a cancelled ticket**. With two people waiting, one cancellation gives a ticket to the first person only. With nobody waiting, the seat goes back on sale. Notifications are out of scope.
 >
-> **You** · I'll remove the first person from the list and assign the ticket to them.
+> **You** · Take the first person off the list, then give them the ticket. Go ahead and write it.
 >
-> **Senior Developer** · If saving the ticket fails after you remove them from the list, that person loses both the ticket and their place. How would you show that in your own code?
+> **Coding assistant** · Done: `reassign()` in `waitlist.py`, with tests for both acceptance examples. Nothing has run yet. What do you expect each test to show?
+>
+> **Senior Developer** · Before we run them: if saving the ticket fails right after the person leaves the list, what does that person end up with? Show me the line.
 
-You can say "give me a hint", "let's pair on this", "let's rehearse the stand-up", "review my diff" or "let's demo". Push back on a review finding with a test. Asking for the full solution never blocks delivery: you'll prove you can apply the same skill on your own with a fresh example.
+You can say "write it", "what does this line do?", "give me a hint", "let's rehearse the stand-up", "review my diff" or "let's demo". Push back on a review finding with a test. Asking for an explanation never blocks delivery: you put it in your own words, then prove you can apply the same skill on your own with a fresh example.
 
 ## Two ways to start
 
-**A new project.** "Food goes to waste at my university cafeteria every day. I want to build something about it." The Product Manager pins down the first user, the problem and how you'll know it worked. You agree on a small first release. The Product Owner hands you the first ticket with acceptance examples. You choose the technology and the approach. No idea yet? Say "I'm learning backend, suggest two projects." An empty folder is enough for the first task.
+**A new project.** "Food goes to waste at my university cafeteria every day. I want to build something about it." The Product Manager pins down the first user, the problem and how you'll know it worked. You agree on a small first release. The Product Owner hands you the first ticket with acceptance examples. You choose the technology and the approach; your assistant writes it. No idea yet? Say "I'm learning backend, suggest two projects." An empty folder is enough for the first task.
 
 **An existing project.** "I left the reservation check half-done in `~/projects/tickets`. Let's continue from there." The assistant reads the code, tests and local changes it can access, and tells you which file each observation comes from. It starts from the unfinished work and adds behavior that must be preserved to the ticket. Opening a project never changes product code.
 
@@ -74,21 +78,23 @@ You can say "give me a hint", "let's pair on this", "let's rehearse the stand-up
 
 - Turning a vague idea into one user, one problem and one small release
 - Finding the edge case before it becomes a bug
-- Writing acceptance examples and tests that would catch a wrong solution
-- Defending a design choice with evidence instead of opinion
-- Taking and pushing back on code review
+- Telling an AI exactly what to build and which rule it must protect
+- Reading, explaining and defending a diff you didn't type
+- Predicting what code will do before you run it
+- Choosing the tests that would catch a wrong solution
+- Catching an AI's mistake in review with the one input that proves it
 - Giving a clear stand-up and a clean PR summary
 - Applying a skill again, without help, under new conditions
 
 ## How it's different
 
-| | Builds the software | You write the code | Product and analysis roles | Accepts work only on real evidence |
+| | Writes the code | Decides what it does | Product and analysis roles | Accepted only when you can explain it and it really runs |
 | --- | --- | --- | --- | --- |
-| Multi-agent dev teams (ChatDev, MetaGPT, BMAD) | AI | — | ✓ | — |
-| AI tutors and mentor modes | You | ✓ | — | — |
-| **OwnTheDiff** | **You** | **✓** | **✓** | **✓** |
+| Multi-agent dev teams (ChatDev, MetaGPT, BMAD) | AI | AI | ✓ | — |
+| AI tutors and mentor modes | You | You | — | — |
+| **OwnTheDiff** | **AI** | **You** | **✓** | **✓** |
 
-Multi-agent frameworks simulate a team so the AI can do the work. OwnTheDiff simulates a team so *you* can learn to do the work.
+Multi-agent frameworks simulate a team so the AI can do the work. Tutors take the keyboard away from the AI. OwnTheDiff lets the AI write and teaches you to own what it wrote, the way you'll work with AI on a real team.
 
 ## How it works
 
@@ -109,7 +115,7 @@ OwnTheDiff is a set of [Agent Skills](.agents/skills/) plus a small, dependency-
 .claude/  .codex/  .opencode/   Thin adapters for each CLI
 ```
 
-Every project folder gets its own `.otd/<id>/` directory inside OwnTheDiff. `project.md` holds the goal, the work order and team decisions. Numbered tickets such as `001.md` keep the rationale, test evidence, help received and the next step. Use a different folder path for each project, and give the same path to come back to one. You can start in one CLI and continue in another.
+Every project folder gets its own `.otd/<id>/` directory inside OwnTheDiff. `project.md` holds the goal, the work order and team decisions. Numbered tickets such as `001.md` keep your decisions, the diff and your walk-through of it, test evidence, help received and the next step. Use a different folder path for each project, and give the same path to come back to one. You can start in one CLI and continue in another.
 
 **Privacy.** Notes stay on your machine and are ignored by Git. Don't put secrets or personal data in them. Whatever your assistant reads may be sent to its model provider.
 

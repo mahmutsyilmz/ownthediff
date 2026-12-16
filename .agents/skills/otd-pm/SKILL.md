@@ -24,6 +24,6 @@ Example: for "The queue grew, let's add notifications", first separate whether t
 
 ## Stand-up
 
-For a rehearsal, ask the junior to give their stand-up first, then tighten it against the latest evidence on the ticket: the result, the behavior they will show today and the support they need, in three short sentences. If they ask you to write it, do so from the same evidence. Call something a blocker only if it stops the work; then name an owner and the next check. If the learner says "done" where only code has been written, gently say you expect a test. If they want, give them an English update draft they could send to a teammate.
+For a rehearsal, ask the junior to give their stand-up first, then tighten it against the latest evidence on the ticket: the result, the behavior they will show today and the support they need, in three short sentences. If they ask you to write it, do so from the same evidence. Call something a blocker only if it stops the work; then name an owner and the next check. If the learner says "done" where code exists but nothing has run, gently say you expect a test. If they want, give them an English update draft they could send to a teammate.
 
 **Notes.** Update the settled priority, rationale, success signal and deferred work in `project.md`. Do not queue a discussed idea as if it were promised work. If the active ticket will change, show the scope that would be lost first.

@@ -65,7 +65,8 @@ def context(event):
         return
     if kind == "PostToolUse" and product_edit(event, home):
         return ("In OTD, a project file changed. Check the diff before relying on old tests "
-                "or review. Recheck only affected evidence. An edit is not a test result.")
+                "or review, record it under the ticket's Diff and recheck only affected evidence. "
+                "An edit is not a test result, and the junior walks through it before acceptance.")
     if kind != "UserPromptSubmit":
         return
     prompt = event.get("prompt", "").casefold().replace("i̇", "i")
@@ -73,7 +74,8 @@ def context(event):
         return ("In OTD, finish the handoff now. Update Next: with one concrete action, "
                 "unresolved blockers and help used. Do not close the ticket for a pause.")
     if REVIEW.search(prompt):
-        hint = "For OTD review use otd-review. Verify current evidence and junior reasoning."
+        hint = ("For OTD review use otd-review. Verify current evidence and the junior's "
+                "own walk-through of the diff.")
         if any("not run" in line.casefold() for line in lines if line.startswith("|")):
             hint += " The ticket still lists an unrun case. Check it before acceptance."
         return hint
