@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a new capability, role, CLI adapter or language.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What learning situation is missing?
+      description: Describe the moment in a project where OwnTheDiff should help but doesn't.
+      placeholder: "When I join an existing project, I want to practice reading the test suite before I touch code."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How could the team handle it?
+      description: A short example conversation is ideal.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered

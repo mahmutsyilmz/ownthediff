@@ -1,0 +1,61 @@
+name: Coaching feedback
+description: A role gave away the answer, made something up, forgot a decision or was unhelpful.
+labels: ["coaching"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        These reports are the most valuable way to improve OwnTheDiff. A short excerpt is enough.
+        **Anonymize it first:** remove names, secrets, private code and anything you wouldn't post publicly.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Which role?
+      options:
+        - Product Manager
+        - Business Analyst
+        - Product Owner
+        - Senior Developer
+        - Review and demo
+        - Role routing (the wrong role answered)
+        - Notes and memory
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What went wrong?
+      multiple: true
+      options:
+        - Wrote my code or gave away the answer when I didn't ask
+        - Refused to help when I asked for help
+        - Invented a file, test result or customer fact
+        - Accepted work without real evidence
+        - Forgot or overwrote an earlier decision
+        - Asked too many questions or repeated itself
+        - Answered in the wrong language
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Coding assistant and model
+      placeholder: "Claude Code with Claude Sonnet"
+    validations:
+      required: true
+  - type: textarea
+    id: excerpt
+    attributes:
+      label: Conversation excerpt
+      description: Paste the few turns where it went wrong.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should the role have done?
+    validations:
+      required: true

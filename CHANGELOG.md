@@ -1,0 +1,35 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+First public release.
+
+### Added
+
+- Entry skill with five roles: Product Manager, Business Analyst, Product Owner, Senior Developer, and Review and demo.
+- Local project notes and numbered tickets via `ticket.py`.
+- Read-only reminders for Claude Code, Codex and OpenCode via `hooks.py`, with wrap-up, review and stand-up phrases in English and Turkish.
+- English README, with a Turkish version in `README.tr.md`.
+- MIT license, contributing guide, code of conduct and security policy.
+- Issue and pull request templates.
+- Standard-library test suite and GitHub Actions CI on Linux, macOS and Windows.
+
+### Changed after a simulated two-day session
+
+- The team keeps the notes silently: no helper commands or note paths in chat, no asking permission, never asking the learner to edit `.otd`.
+- `project.md` is filled as decisions settle, and the Product Manager section is complete before the first ticket.
+- A new ticket is always shown as a card in chat, with a boundary case among its acceptance examples.
+- Files the assistant writes are recorded under AI help.
+- Only the four team role names are used, and code findings belong to the Senior Developer.
+- Stand-up rehearsals let the learner speak first. Reviews give the triggering input before the answer when the learner could find it.
+- In fictional projects the product side decides product rules as assumptions instead of handing them to the learner.
+- Ticket template: `Skill:` is now `Learning goal:`, and the AI help and independent attempt fields say what belongs in them.
+- "Done", "close the ticket", "bitti" and "kapatalım" now trigger the review reminder.
+
+### Changed after a real Claude Code session with Sonnet
+
+- `ticket.py new` accepts an optional title.
+- A ticket is set to `Done` only after every evidence row and the handoff reflect the latest observation.
+- The independent attempt is offered in the same reply that closes a ticket.

@@ -1,0 +1,50 @@
+name: Bug report
+description: Something in ticket.py, hooks.py or a CLI adapter doesn't work.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! If the problem is how a role *behaved* in conversation, use the **Coaching feedback** template instead.
+        Please remove secrets, personal data and private code from anything you paste.
+  - type: dropdown
+    id: cli
+    attributes:
+      label: Coding assistant
+      options:
+        - Claude Code
+        - Codex
+        - OpenCode
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and Python version
+      placeholder: "Windows 11, Python 3.12"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Type `/otd` in a fresh clone
+        2. Say "new project in ~/code/demo"
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Include the error message or hook output if there was one.
+    validations:
+      required: true
