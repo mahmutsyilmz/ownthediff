@@ -2,6 +2,7 @@
 
 **An AI product team that won't write your code for you.**
 
+[![CI](https://github.com/mahmutsyilmz/ownthediff/actions/workflows/ci.yml/badge.svg)](https://github.com/mahmutsyilmz/ownthediff/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Works with Claude Code, Codex and OpenCode](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20OpenCode-6f42c1)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
