@@ -12,6 +12,10 @@ It's your first day on a software team, and you're the developer. You agree with
 
 AI assistants make it easy to ship code you can't explain. OwnTheDiff turns that around. You write the code. The team asks the questions a real team would ask, and nothing gets accepted until the evidence is real.
 
+![A learner starts a cafeteria project, gets a ticket, claims it's done, and the Senior Developer asks for the one input that exposes the bug](docs/demo.gif)
+
+<sub>A real Claude Code session with Sonnet 5.5, replayed from its log. The learner's code had a deliberate `>=` bug.</sub>
+
 ## Quick start
 
 ```bash

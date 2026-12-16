@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- Claude Code hooks no longer fail after the assistant changes directory into the learner's project. They now locate `hooks.py` through `$CLAUDE_PROJECT_DIR`.
+
+## [0.1.0] - 2026-12-16
+
 First public release.
 
 ### Added

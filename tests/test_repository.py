@@ -61,10 +61,24 @@ class LinkTest(unittest.TestCase):
 
 
 class AdapterTest(unittest.TestCase):
-    def test_claude_and_codex_hooks_match(self):
+    def test_claude_and_codex_hook_the_same_events(self):
         claude = json.loads((REPO / ".claude" / "settings.json").read_text(encoding="utf-8"))
         codex = json.loads((REPO / ".codex" / "hooks.json").read_text(encoding="utf-8"))
-        self.assertEqual(claude["hooks"], codex["hooks"])
+
+        def shape(hooks):
+            return {event: [group.get("matcher") for group in groups]
+                    for event, groups in hooks.items()}
+
+        self.assertEqual(shape(claude["hooks"]), shape(codex["hooks"]))
+
+    def test_claude_hooks_survive_a_changed_directory(self):
+        # The assistant may cd into the learner's project; hooks must not depend on the cwd.
+        settings = (REPO / ".claude" / "settings.json").read_text(encoding="utf-8")
+        hooks = json.loads(settings)["hooks"]
+        for groups in hooks.values():
+            for group in groups:
+                for hook in group["hooks"]:
+                    self.assertIn("$CLAUDE_PROJECT_DIR/", hook["command"])
 
     def test_commands_load_the_entry_skill(self):
         for path in (REPO / ".claude" / "commands" / "otd.md",
