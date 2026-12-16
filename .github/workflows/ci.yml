@@ -29,3 +29,13 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Run tests
         run: python -m unittest discover -s tests -v
+
+  all-checks:
+    # The single status check that branch rules require, so matrix changes never break them.
+    name: All checks
+    if: always()
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every test job to pass
+        run: test "${{ needs.test.result }}" = "success"
